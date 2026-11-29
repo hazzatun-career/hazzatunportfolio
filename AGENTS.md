@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+
+- Keep editable profile, demonstration projects, and sample documentation in a browser-safe data module so personal content can be replaced without changing presentation.
+- Use a single scrolling portfolio at `/` with accessible section anchors because the brief explicitly requests smooth section navigation; keep reusable presentation in portfolio components.
+- Contact delivery and CV remain explicitly unconfigured until real details are provided; sample document downloads are generated locally without pretending to deliver a message.
