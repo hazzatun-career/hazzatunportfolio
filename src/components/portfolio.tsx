@@ -1,9 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, type MouseEvent } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
   ArrowUp,
-  Check,
   CheckCheck,
   ShieldCheck,
   Database,
@@ -22,14 +21,10 @@ import {
   Info,
   Target,
   Search,
-  ShoppingBag,
-  Headphones,
-  Watch,
-  Shirt,
-  Stethoscope,
+  MapPin,
+  Phone,
   Code2,
   ListChecks,
-  CheckCircle2,
   Layers,
   FlaskConical,
 } from "lucide-react";
@@ -47,6 +42,12 @@ import {
   categories,
   filterProjects,
   profile,
+  skills,
+  experience,
+  education,
+  training,
+  achievements,
+  languages,
   workflow,
   documents,
   downloadText,
@@ -93,104 +94,6 @@ function SectionHeading({
         <h2>{title}</h2>
       </div>
       {description && <p className="section-description">{description}</p>}
-    </div>
-  );
-}
-function ProjectVisual({ id }: { id: string }) {
-  return (
-    <div className="project-art" aria-hidden="true">
-      <span className="demo-badge">Demonstration project</span>
-      {id === "database" ? (
-        <div className="database-visual">
-          <Database strokeWidth={1.2} />
-          <ArrowRight className="size-5 text-muted-foreground" />
-          <div className="database-rows">
-            <div className="database-row">
-              <span>id</span>
-              <span>customer</span>
-              <span>status</span>
-            </div>
-            <div className="database-row">
-              <span>001</span>
-              <span>sample_01</span>
-              <Check className="size-3 text-success" />
-            </div>
-            <div className="database-row">
-              <span>002</span>
-              <span>sample_02</span>
-              <Check className="size-3 text-success" />
-            </div>
-            <div className="database-row">
-              <span>003</span>
-              <span>sample_03</span>
-              <Check className="size-3 text-success" />
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="mini-browser">
-          <div className="browser-bar">
-            <i />
-            <i />
-            <i />
-            <span>
-              {id === "api"
-                ? "api.sample / validation"
-                : id === "prescription"
-                  ? "prescription / sample patient"
-                  : "storefront / sample checkout"}
-            </span>
-          </div>
-          {id === "commerce" ? (
-            <div className="shop-preview">
-              <div className="shop-title">
-                <span>THE EVERYDAY COLLECTION</span>
-                <ShoppingBag />
-              </div>
-              <div className="shop-products">
-                <div className="shop-product">
-                  <Headphones />
-                </div>
-                <div className="shop-product">
-                  <Watch />
-                </div>
-                <div className="shop-product">
-                  <Shirt />
-                </div>
-              </div>
-            </div>
-          ) : id === "api" ? (
-            <div className="code-preview">
-              <div>
-                <span className="code-success">GET</span> /api/v1/resources{" "}
-                <span className="code-success">200 OK</span>
-              </div>
-              <div>{"{"}</div>
-              <div>
-                &nbsp; <span className="code-key">"status"</span>:{" "}
-                <span className="code-success">"success"</span>,
-              </div>
-              <div>
-                &nbsp; <span className="code-key">"schema_valid"</span>: true
-              </div>
-              <div>{"}"}</div>
-            </div>
-          ) : (
-            <div className="rx-preview">
-              <Stethoscope />
-              <div className="rx-lines">
-                <span>Sample prescription</span>
-                <i />
-                <i />
-                <i />
-                <div className="mt-3 flex items-center gap-1 text-success">
-                  <CheckCircle2 className="size-3" /> Validation scenario
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
@@ -256,12 +159,21 @@ export function Portfolio() {
     document.documentElement.dataset["theme"] = next;
     localStorage.setItem("qa-portfolio-theme", next);
   }
-  function handleCV() {
-    if (profile.cvUrl) {
-      window.open(profile.cvUrl, "_blank", "noopener,noreferrer");
-    } else {
-      setCvOpen(true);
+  async function handleCV(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    try {
+      const response = await fetch(profile.cvUrl, { method: "HEAD" });
+      if (response.ok && response.headers.get("content-type")?.includes("application/pdf")) {
+        const link = document.createElement("a");
+        link.href = profile.cvUrl;
+        link.download = "Hazzatun-E-Jahan-CV.pdf";
+        link.click();
+        return;
+      }
+    } catch {
+      /* Keep the unavailable-CV dialog usable when offline. */
     }
+    setCvOpen(true);
   }
   return (
     <>
@@ -336,33 +248,25 @@ export function Portfolio() {
           <div className="site-container hero-inner">
             <div className="hero-copy reveal">
               <div className="eyebrow">
-                <span className="status-dot" /> Software Quality Assurance Engineer
+                <span className="status-dot" /> {profile.role}
               </div>
-              <p className="hero-name">
-                Hi, I'm <strong>{profile.name}.</strong>
-              </p>
-              <h1>
-                Quality is not an act,
-                <br />
-                it is a <span>habit.</span>
-              </h1>
-              <p className="hero-description">
-                An SQA Engineer with <strong>4+ years of experience</strong> turning complex
-                requirements into reliable software. Focused on{" "}
-                <strong>Manual, API & Database Testing.</strong>
-              </p>
+              <p className="hero-name">Hi, I'm</p>
+              <h1>{profile.name}</h1>
+              <p className="hero-description">{profile.introduction}</p>
               <div className="hero-buttons">
                 <Button variant="portfolio" size="lg" asChild>
                   <a href="#projects">
                     View My Projects <ArrowUpRight />
                   </a>
                 </Button>
-                <Button variant="quiet" size="lg" className="hero-secondary" onClick={handleCV}>
-                  <Download /> Download CV
+                <Button variant="quiet" size="lg" className="hero-secondary" asChild>
+                  <a href={profile.cvUrl} onClick={handleCV}>
+                    <Download /> Download CV
+                  </a>
                 </Button>
               </div>
               <a href="#contact" className="hero-contact">
-                Have something in mind? Contact me <ArrowRight className="size-3" />
+                Contact Me <ArrowRight className="size-3" />
               </a>
             </div>
             <div className="hero-caption">
@@ -387,7 +291,7 @@ export function Portfolio() {
               <Braces /> API Testing
             </div>
             <div className="strip-item">
-              <Database /> Database Testing
+              <Code2 /> Automation Testing
             </div>
           </div>
         </div>
@@ -400,22 +304,7 @@ export function Portfolio() {
             />
             <div className="about-grid">
               <div className="body-copy">
-                <p>
-                  I'm <strong>{profile.name}</strong>, a Software Quality Assurance Engineer with{" "}
-                  <strong>4+ years of experience</strong> helping teams build software people can
-                  trust.
-                </p>
-                <p>
-                  My work focuses on understanding requirements, identifying defects, and validating
-                  every detail across the interface, APIs, and database. I approach testing with
-                  curiosity, a structured process, and a belief that quality is a shared
-                  responsibility.
-                </p>
-                <p>
-                  From writing clear test cases to communicating actionable bug reports, I care
-                  about making products more reliable—and the path to release a little more
-                  confident.
-                </p>
+                <p>{profile.about}</p>
               </div>
               <div className="about-values">
                 {[
@@ -458,72 +347,26 @@ export function Portfolio() {
               description="A practical testing toolkit, grounded in strong fundamentals and a hands-on approach."
             />
             <div className="skills-grid">
-              {[
-                {
-                  icon: ClipboardCheck,
-                  title: "Manual Testing",
-                  subtitle: "Quality from the user's perspective",
-                  skills: [
-                    "Functional Testing",
-                    "Regression Testing",
-                    "Smoke Testing",
-                    "Sanity Testing",
-                    "Exploratory Testing",
-                    "Test Case Design",
-                    "Bug Reporting",
-                  ],
-                },
-                {
-                  icon: Braces,
-                  title: "API Testing",
-                  subtitle: "Confidence beyond the interface",
-                  skills: [
-                    "Postman",
-                    "REST API Testing",
-                    "HTTP Methods",
-                    "Status Code Validation",
-                    "JSON Validation",
-                  ],
-                },
-                {
-                  icon: Database,
-                  title: "Database Testing",
-                  subtitle: "Making sure the data tells the truth",
-                  skills: ["SQL Queries", "CRUD Validation", "Data Integrity Testing"],
-                },
-              ].map(({ icon: Icon, title, subtitle, skills }) => (
-                <article className="skill-card" key={title}>
-                  <div className="icon-tile">
-                    <Icon />
-                  </div>
-                  <h3>{title}</h3>
-                  <p className="skill-subtitle">{subtitle}</p>
-                  <div className="skill-list">
-                    {skills.map((skill) => (
-                      <span className="skill-tag" key={skill}>
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="tools-row">
-              <div>
-                <span className="tools-label">My everyday tools</span>
-                <span className="tool">
-                  <Layers className="text-primary" /> Jira
-                </span>
-                <span className="tool">
-                  <Braces className="text-warm" /> Postman
-                </span>
-                <span className="tool">
-                  <Database className="text-success" /> SQL
-                </span>
-              </div>
-              <p className="automation-note">
-                <Code2 /> Automation: {profile.automation}, continuously learning
-              </p>
+              {skills.map(({ title, subtitle, items }, index) => {
+                const Icon =
+                  [ClipboardCheck, Code2, Braces, Layers, FileText][index] ?? ClipboardCheck;
+                return (
+                  <article className="skill-card" key={title}>
+                    <div className="icon-tile">
+                      <Icon />
+                    </div>
+                    <h3>{title}</h3>
+                    <p className="skill-subtitle">{subtitle}</p>
+                    <div className="skill-list">
+                      {items.map((skill) => (
+                        <span className="skill-tag" key={skill}>
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -540,27 +383,36 @@ export function Portfolio() {
                 improving product reliability.
               </p>
             </div>
-            <div className="timeline">
-              <p className="timeline-date">{profile.dates}</p>
-              <h3>{profile.role}</h3>
-              <p className="timeline-company">{profile.company}</p>
-              <ul>
-                {[
-                  "Design and execute test cases for functional, regression, smoke, and exploratory testing.",
-                  "Validate REST APIs using Postman and check data integrity using SQL.",
-                  "Identify, document, and track defects in Jira with clear reproduction steps.",
-                  "Collaborate with development and product teams to clarify requirements and retest fixes.",
-                ].map((item) => (
-                  <li key={item}>
-                    <ArrowRight />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="sample-note">
-                <Info className="size-3 shrink-0" /> Sample responsibilities · Employment details to
-                be added
-              </p>
+            <div className="experience-timeline">
+              {experience.map((job) => (
+                <article className="timeline" key={job.company}>
+                  <p className="timeline-date">{job.dates}</p>
+                  <h3>{job.title}</h3>
+                  <p className="timeline-company">{job.company}</p>
+                  <p className="timeline-company">{job.location}</p>
+                  <ul>
+                    {job.responsibilities.map((item) => (
+                      <li key={item}>
+                        <ArrowRight />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  {job.projects.length > 0 && (
+                    <>
+                      <h4 className="mt-5 text-sm font-semibold">Key Projects</h4>
+                      <ul>
+                        {job.projects.map((item) => (
+                          <li key={item}>
+                            <ArrowRight />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -570,7 +422,7 @@ export function Portfolio() {
               number="04"
               label="Selected work"
               title="Putting quality into practice."
-              description="Demonstration case studies that show how I approach testing across different products and layers."
+              description="Selected projects from my professional experience at TechnoNext and RootNext Solution."
             />
             <div className="project-filters" role="group" aria-label="Filter projects by category">
               {categories.map((item) => (
@@ -590,27 +442,22 @@ export function Portfolio() {
             <div className="projects-grid" aria-live="polite">
               {filterProjects(category).map((project) => (
                 <article className="project-card" key={project.id}>
-                  <ProjectVisual id={project.id} />
                   <div className="project-body">
                     <span className="project-category">{project.category}</span>
                     <h3>{project.title}</h3>
-                    <p>{project.description}</p>
+                    <p>{project.dates}</p>
+                    <p>{project.employer}</p>
+                    <p className="mt-3">{project.description || "Details coming soon"}</p>
                     <div className="project-footer">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tools.map((tool) => (
-                          <span className="skill-tag" key={tool}>
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
+                      <span className="text-xs text-muted-foreground">Professional project</span>
                       <Button
                         variant="ghost"
                         size="sm"
                         className="case-button"
                         onClick={() => setSelectedProject(project)}
-                        aria-label={`View case study: ${project.title}`}
+                        aria-label={`View project: ${project.title}`}
                       >
-                        View case study <ArrowUpRight />
+                        View project <ArrowUpRight />
                       </Button>
                     </div>
                   </div>
@@ -737,10 +584,68 @@ export function Portfolio() {
             )}
           </div>
         </section>
+        <section id="education" className="portfolio-section">
+          <div className="site-container">
+            <SectionHeading number="07" label="Education" title="Academic foundation." />
+            <div className="experience-timeline">
+              {education.map((item) => (
+                <article className="timeline" key={item.title}>
+                  <p className="timeline-date">{item.year}</p>
+                  <h3>{item.title}</h3>
+                  <p className="timeline-company">{item.institution}</p>
+                  <p className="timeline-company">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="training" className="portfolio-section washed-section">
+          <div className="site-container">
+            <SectionHeading
+              number="08"
+              label="Professional development"
+              title="Training & Certifications"
+            />
+            <div className="skills-grid">
+              {training.map((item) => (
+                <article className="skill-card" key={item.title}>
+                  <div className="icon-tile">
+                    <Code2 />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="skill-subtitle">{item.provider} · Training</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="achievements" className="portfolio-section">
+          <div className="site-container">
+            <SectionHeading
+              number="09"
+              label="Achievements & languages"
+              title="Recognition and communication."
+            />
+            <div className="about-grid">
+              <div className="body-copy">
+                <h3 className="mb-4 text-foreground">Achievements</h3>
+                {achievements.map((item) => (
+                  <p key={item}>{item}</p>
+                ))}
+              </div>
+              <div className="body-copy">
+                <h3 className="mb-4 text-foreground">Languages</h3>
+                {languages.map((item) => (
+                  <p key={item}>{item}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
         <section id="contact" className="portfolio-section">
           <div className="site-container contact-grid">
             <div>
-              <div className="section-kicker">07 / Let's connect</div>
+              <div className="section-kicker">10 / Let's connect</div>
               <h2 className="contact-title">
                 Great software starts
                 <br />
@@ -753,15 +658,22 @@ export function Portfolio() {
               </p>
               <div className="contact-links">
                 {[
-                  { icon: Mail, label: "Email", value: profile.email },
-                  { icon: Linkedin, label: "LinkedIn", value: profile.linkedin },
-                  { icon: Github, label: "GitHub", value: profile.github },
-                ].map(({ icon: Icon, label, value }) => (
+                  { icon: MapPin, label: "Location", value: profile.location, href: null },
+                  { icon: Phone, label: "Phone", value: profile.phone, href: "tel:+8801314271941" },
+                  {
+                    icon: Mail,
+                    label: "Email",
+                    value: profile.email,
+                    href: `mailto:${profile.email}`,
+                  },
+                  { icon: Linkedin, label: "LinkedIn", value: profile.linkedin, href: null },
+                  { icon: Github, label: "GitHub", value: profile.github, href: null },
+                ].map(({ icon: Icon, label, value, href }) => (
                   <div className="contact-link" key={label}>
                     <Icon />
                     <div>
                       <p>{label}</p>
-                      <span>{value}</span>
+                      {href ? <a href={href}>{value}</a> : <span>{value}</span>}
                     </div>
                   </div>
                 ))}
@@ -782,7 +694,7 @@ export function Portfolio() {
                   <Input
                     id="contact-name"
                     name="name"
-                    placeholder="Alex Morgan"
+                    placeholder="Your name"
                     required
                     autoComplete="name"
                   />
@@ -795,7 +707,7 @@ export function Portfolio() {
                     id="contact-email"
                     type="email"
                     name="email"
-                    placeholder="alex@example.com"
+                    placeholder="Your email address"
                     required
                     autoComplete="email"
                   />
@@ -821,8 +733,8 @@ export function Portfolio() {
                 </span>
               </div>
               <p className="form-note">
-                Message delivery is not connected yet. No messages will be sent until contact
-                details and a delivery service are configured.
+                Message delivery is not connected yet. Please email me directly at
+                hazzatun.jahan@gmail.com.
               </p>
               {messageState && (
                 <div role="status" className="form-status">
@@ -885,52 +797,27 @@ export function Portfolio() {
             <>
               <DialogHeader>
                 <div className="project-category mb-2">
-                  Demonstration project · {selectedProject.category}
+                  {selectedProject.category} · Professional project
                 </div>
                 <DialogTitle>{selectedProject.title}</DialogTitle>
-                <DialogDescription>{selectedProject.description}</DialogDescription>
+                <DialogDescription>
+                  {selectedProject.description || "Details coming soon"}
+                </DialogDescription>
               </DialogHeader>
-              <CaseSection title="Project overview">
+              <CaseSection title="Project period">
+                <p>{selectedProject.dates}</p>
+                <p>{selectedProject.employer}</p>
+              </CaseSection>
+              <CaseSection title="Responsibilities at this employer">
                 <p>
-                  This editable case study illustrates a testing approach. It is not a claim of real
-                  client work, employment, or verified production results.
+                  CV-supported responsibilities for this employment period; project-specific scope
+                  and technology details are not yet provided.
                 </p>
-              </CaseSection>
-              <CaseSection title="Testing scope">
-                <p>{selectedProject.scope}</p>
-              </CaseSection>
-              <CaseSection title="Test scenarios">
                 <ul>
-                  {selectedProject.scenarios.map((item) => (
+                  {experience[selectedProject.employmentIndex]?.responsibilities.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </CaseSection>
-              <CaseSection title="Test cases">
-                <ul>
-                  {selectedProject.cases.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </CaseSection>
-              <CaseSection title="Tools used">
-                <div className="skill-list">
-                  {selectedProject.tools.map((tool) => (
-                    <span key={tool} className="skill-tag">
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </CaseSection>
-              <CaseSection title="Sample bugs identified">
-                <ul>
-                  {selectedProject.bugs.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </CaseSection>
-              <CaseSection title="Testing outcome">
-                <p>{selectedProject.outcome}</p>
               </CaseSection>
             </>
           )}
@@ -972,7 +859,7 @@ export function Portfolio() {
             </DialogDescription>
           </DialogHeader>
           <div className="flex items-center gap-3 rounded-md border border-border p-4 text-sm text-muted-foreground">
-            <FileText className="size-5 text-primary" /> [Your CV file]
+            <FileText className="size-5 text-primary" /> Real CV PDF awaiting upload
           </div>
           <Button variant="portfolio" asChild onClick={() => setCvOpen(false)}>
             <a href="#contact">

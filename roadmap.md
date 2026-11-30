@@ -1,5 +1,6 @@
 # Portfolio roadmap
 
-- [x] Build the portfolio design and all requested sections.
-- [x] Add project filters, detailed case studies, sample downloads, workflow, themes, and mobile navigation.
-- [x] Verify interactions, mobile layout, and portfolio integrity.
+- [x] Replace personal profile, skills, employment, and project content with verified CV details without redesigning.
+- [x] Add education, training, achievements, languages, and accurate contact information; prepare the real CV link.
+- [x] Verify dates, filters, theme, navigation, document downloads, and desktop/mobile layouts; report changed files.
+- [ ] Actual CV PDF: awaiting the user's separate upload.

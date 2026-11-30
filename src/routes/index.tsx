@@ -6,17 +6,17 @@ import { Portfolio } from "@/components/portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your Name — SQA Engineer Portfolio" },
+      { title: "Hazzatun-E-Jahan — SQA Engineer Portfolio" },
       {
         name: "description",
         content:
-          "SQA Engineer with 4+ years of experience in manual, API, and database testing. Explore testing expertise, demonstration case studies, and sample documentation.",
+          "Hazzatun-E-Jahan, SQA Engineer in Dhaka with 4+ years of manual and automation testing experience across web, mobile, ERP, and aviation products.",
       },
-      { property: "og:title", content: "Your Name — SQA Engineer Portfolio" },
+      { property: "og:title", content: "Hazzatun-E-Jahan — SQA Engineer Portfolio" },
       {
         property: "og:description",
         content:
-          "A quality-first approach to reliable software. Manual testing, Postman API testing, SQL validation, and demonstration case studies.",
+          "Explore Hazzatun-E-Jahan’s manual and automation testing experience, professional projects, education, and training.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,7 +25,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return <Portfolio />;
 }

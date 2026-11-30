@@ -33,6 +33,8 @@ use the editor.
 
 ## Portfolio architecture
 
-- Keep editable profile, demonstration projects, and sample documentation in a browser-safe data module so personal content can be replaced without changing presentation.
+- Keep editable CV profile, professional projects, skills, employment, education, and sample documentation in a browser-safe data module so personal content can be replaced without changing presentation.
 - Use a single scrolling portfolio at `/` with accessible section anchors because the brief explicitly requests smooth section navigation; keep reusable presentation in portfolio components.
-- Contact delivery and CV remain explicitly unconfigured until real details are provided; sample document downloads are generated locally without pretending to deliver a message.
+- Contact delivery remains explicitly unconfigured; CV controls check for a real PDF at the configured URL before downloading so a pending upload never produces a fake CV or broken navigation.
+- Filter professional projects by their verified employer, and label modal responsibilities as employer-level because the CV does not assign technologies or scope to individual projects.
+- Keep illustrative documentation separate from professional project records; local sample downloads must never imply production evidence or contact delivery.

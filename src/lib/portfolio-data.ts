@@ -1,152 +1,244 @@
 export const profile = {
-  name: "Your Name",
-  role: "Software Quality Assurance Engineer",
+  name: "Hazzatun-E-Jahan",
+  role: "SQA Engineer | Manual & Automation Testing",
   experience: "4+ years",
-  automation: "Basic Automation Knowledge",
-  email: "[Your email address]",
+  introduction:
+    "Quality-focused SQA Engineer with 4+ years of experience in manual and automation testing across web, mobile, ERP, and aviation products.",
+  about:
+    "I am an SQA Engineer with 4+ years of professional experience in manual and automation testing for US-based software products across web, mobile, ERP, and aviation domains. I specialize in designing comprehensive test suites, building reusable automation frameworks, API validation, and improving software release quality. I work with Java, Playwright, Selenium WebDriver, Appium, Postman, and Jira in Agile/Scrum environments, with a strong focus on reliable software delivery and continuous improvement.",
+  location: "Dhaka, Bangladesh",
+  phone: "+880 1314-271941",
+  email: "hazzatun.jahan@gmail.com",
   linkedin: "[Your LinkedIn profile]",
   github: "[Your GitHub profile]",
-  cvUrl: null as string | null,
-  company: "[Company name]",
-  dates: "[Employment dates]",
+  cvUrl: "/cv.pdf",
 };
 
-export const categories = [
-  "All Projects",
-  "Manual Testing",
-  "API Testing",
-  "Database Testing",
-] as const;
+export const skills = [
+  {
+    title: "Manual Testing",
+    subtitle: "Comprehensive coverage across the test lifecycle",
+    items: [
+      "Functional Testing",
+      "Regression Testing",
+      "Smoke Testing",
+      "Sanity Testing",
+      "Retesting",
+      "System Testing",
+      "UI/UX Testing",
+      "Requirement Analysis",
+      "Test Case Design",
+      "Test Case Execution",
+    ],
+  },
+  {
+    title: "Automation Testing",
+    subtitle: "Reusable frameworks for web and mobile",
+    items: [
+      "Java",
+      "Playwright",
+      "Selenium WebDriver",
+      "Appium",
+      "Spring Boot",
+      "Android Automation",
+      "Reusable Framework Design",
+      "End-to-End Testing",
+    ],
+  },
+  {
+    title: "API Testing",
+    subtitle: "Validation beyond the interface",
+    items: ["Postman", "REST API Validation", "Request/Response Verification"],
+  },
+  {
+    title: "Methodologies",
+    subtitle: "Quality throughout the delivery lifecycle",
+    items: [
+      "Agile",
+      "Scrum",
+      "SDLC",
+      "STLC",
+      "Defect Lifecycle Management",
+      "Bug Tracking and Reporting",
+    ],
+  },
+  {
+    title: "Tools and IDE",
+    subtitle: "Testing, development, and collaboration",
+    items: [
+      "Jira",
+      "IntelliJ IDEA",
+      "Postman",
+      "Appium",
+      "Git",
+      "Slack",
+      "Discord",
+      "Google Sheets",
+    ],
+  },
+];
+
+export const experience = [
+  {
+    title: "Junior SQA Engineer",
+    company: "TechnoNext (US-Bangla concern)",
+    dates: "November 2024 – Present",
+    location: "Sayeed Nagar, Notun Bazar, Dhaka",
+    responsibilities: [
+      "Lead automation testing for production software products.",
+      "Build and maintain reusable test frameworks using Java, Playwright, Selenium, and Appium.",
+      "Design and execute automated test suites covering functional, regression, smoke, and end-to-end flows across web and mobile platforms.",
+      "Perform API testing using Postman to validate backend behavior, data integrity, and integration points before release.",
+      "Track defects throughout their lifecycle in Jira.",
+      "Collaborate with developers, product teams, and designers in Agile/Scrum sprints.",
+      "Validate software features against acceptance criteria.",
+    ],
+    projects: [
+      "Carry Bee (August 2025 – Present)",
+      "Air Safety (June – July 2025)",
+      "ERP-Payroll & Airlines Resource Management (November 2024 – May 2025)",
+    ],
+  },
+  {
+    title: "Junior SQA Engineer",
+    company: "RootNext Solution",
+    dates: "January 2022 – October 2024",
+    location: "Mirpur-12 DOHS, Dhaka",
+    responsibilities: [
+      "Delivered manual and automation testing for multiple web-based products serving a US-based software company.",
+      "Conducted requirement analysis and authored detailed test cases.",
+      "Performed functional, regression, UI/UX, smoke, sanity, retesting, and system testing.",
+      "Executed test cycles across multiple browsers and environments.",
+      "Logged, tracked, and verified defects using Jira.",
+      "Performed API testing with Postman to validate REST endpoints, data flows, and authentication behavior.",
+      "Contributed to automation using Selenium WebDriver and Java to reduce manual regression effort and improve test reliability.",
+    ],
+    projects: [
+      "ThisHeart (January – October 2024)",
+      "BuyNoir (January 2022 – December 2023)",
+      "CircleSquared (May – December 2022)",
+    ],
+  },
+  {
+    title: "SQA Engineer (Part-Time)",
+    company: "BJIT Group",
+    dates: "February 2014 – November 2015",
+    location: "J-Block, Baridhara, Dhaka",
+    responsibilities: [
+      "Executed test cases and Monkey/Ad-Hoc testing.",
+      "Collaborated with SQA and development teams during Agile sprints.",
+      "Gained early exposure to web development concepts and the Software Development Life Cycle.",
+    ],
+    projects: [],
+  },
+];
+
+export const categories = ["All Projects", "TechnoNext", "RootNext Solution"] as const;
 export type Category = (typeof categories)[number];
 export type Project = {
   id: string;
   title: string;
   category: Exclude<Category, "All Projects">;
+  employer: string;
+  dates: string;
   description: string;
-  tools: string[];
-  demonstration: true;
-  scope: string;
-  scenarios: string[];
-  cases: string[];
-  bugs: string[];
-  outcome: string;
+  employmentIndex: number;
 };
 export const projects: Project[] = [
   {
-    id: "commerce",
-    title: "E-commerce Website Testing",
-    category: "Manual Testing",
-    demonstration: true,
-    description:
-      "From the first product search to the final checkout. Testing the complete shopping journey.",
-    tools: ["Jira", "Manual Testing"],
-    scope:
-      "Functional, regression, smoke, and exploratory testing of product discovery, cart management, and checkout in a demonstration storefront.",
-    scenarios: [
-      "Search and filter products with valid and invalid terms.",
-      "Add, update, and remove cart items.",
-      "Validate checkout with incomplete shipping information.",
-    ],
-    cases: [
-      "TC-EC-01: Add an in-stock item → cart shows the correct item, quantity, and price.",
-      "TC-EC-02: Set quantity to zero → item is removed and total recalculates.",
-      "TC-EC-03: Submit an empty checkout → required-field errors appear; no order is created.",
-    ],
-    bugs: [
-      "Illustrative defect: cart subtotal does not update after changing quantity.",
-      "Illustrative defect: checkout accepts a missing postal code.",
-    ],
-    outcome:
-      "Demonstrates risk-based coverage of the shopping journey and reproducible defect reporting. No production results or performance claims are implied.",
+    id: "carry-bee",
+    title: "Carry Bee",
+    category: "TechnoNext",
+    employer: "TechnoNext (US-Bangla concern)",
+    dates: "August 2025 – Present",
+    description: "",
+    employmentIndex: 0,
   },
   {
-    id: "api",
-    title: "REST API Testing with Postman",
-    category: "API Testing",
-    demonstration: true,
-    description:
-      "Validating what happens behind the interface. Reliable endpoints, responses, and data.",
-    tools: ["Postman", "REST API", "JSON"],
-    scope:
-      "Positive and negative validation of sample CRUD endpoints, authentication, HTTP status codes, response bodies, and JSON structure.",
-    scenarios: [
-      "Create and retrieve a resource with valid input.",
-      "Reject missing authorization and malformed payloads.",
-      "Check pagination and nonexistent resource responses.",
-    ],
-    cases: [
-      "TC-API-01: POST valid payload → 201 Created with a new resource identifier.",
-      "TC-API-02: GET missing resource → 404 Not Found with a consistent error body.",
-      "TC-API-03: GET protected endpoint without a token → 401 Unauthorized.",
-    ],
-    bugs: [
-      "Illustrative defect: malformed JSON returns 500 instead of a validation error.",
-      "Illustrative defect: response contains a field with an unexpected data type.",
-    ],
-    outcome:
-      "Demonstrates a structured Postman testing approach with status-code and response validation. These are sample expectations, not live execution results.",
+    id: "air-safety",
+    title: "Air Safety",
+    category: "TechnoNext",
+    employer: "TechnoNext (US-Bangla concern)",
+    dates: "June – July 2025",
+    description: "",
+    employmentIndex: 0,
   },
   {
-    id: "database",
-    title: "Database Validation Using SQL",
-    category: "Database Testing",
-    demonstration: true,
-    description:
-      "Checking the source of truth. Data integrity and consistency across CRUD operations.",
-    tools: ["SQL", "CRUD Validation"],
-    scope:
-      "Sample SQL checks for record creation, updates, deletion, uniqueness, required fields, and relationships across an illustrative orders schema.",
-    scenarios: [
-      "Verify saved records match submitted values.",
-      "Identify orphaned orders and duplicate identifiers.",
-      "Confirm updates change only the intended record.",
-    ],
-    cases: [
-      "TC-DB-01: Create an order → one matching row exists with correct values.",
-      "TC-DB-02: Query duplicate IDs → no duplicates are returned.",
-      "TC-DB-03: Join orders to customers → every order references an existing customer.",
-    ],
-    bugs: [
-      "Illustrative defect: an order references a nonexistent customer.",
-      "Illustrative defect: an update affects more than the intended record.",
-    ],
-    outcome:
-      "Demonstrates repeatable read-only validation queries and data-integrity checks. Queries are examples and have not been run against a production database.",
+    id: "erp-payroll",
+    title: "ERP-Payroll",
+    category: "TechnoNext",
+    employer: "TechnoNext (US-Bangla concern)",
+    dates: "November 2024 – May 2025",
+    description: "",
+    employmentIndex: 0,
   },
   {
-    id: "prescription",
-    title: "Doctor Prescription Management System",
-    category: "Manual Testing",
-    demonstration: true,
-    description:
-      "A careful look at clinical workflows, prescription accuracy, and role-based access.",
-    tools: ["Jira", "Manual Testing", "SQL"],
-    scope:
-      "Demonstration testing of patient records, prescription creation, dosage validation, and doctor-versus-staff access. No real patient information is used.",
-    scenarios: [
-      "Create a prescription with all mandatory fields.",
-      "Reject invalid dosage values and missing patient selection.",
-      "Check restricted actions using a sample staff role.",
-    ],
-    cases: [
-      "TC-RX-01: Save a valid prescription → linked to the selected sample patient.",
-      "TC-RX-02: Enter a negative dosage → validation prevents saving.",
-      "TC-RX-03: Staff role attempts a doctor-only edit → access is denied.",
-    ],
-    bugs: [
-      "Illustrative defect: the prescription preview omits the frequency field.",
-      "Illustrative defect: a staff role can access a doctor-only edit action.",
-    ],
-    outcome:
-      "Demonstrates attention to workflow accuracy, validation, and access boundaries using fictional records. It is not evidence of clinical compliance or actual project employment.",
+    id: "airlines-resource",
+    title: "Airlines Resource Management",
+    category: "TechnoNext",
+    employer: "TechnoNext (US-Bangla concern)",
+    dates: "November 2024 – May 2025",
+    description: "",
+    employmentIndex: 0,
+  },
+  {
+    id: "thisheart",
+    title: "ThisHeart",
+    category: "RootNext Solution",
+    employer: "RootNext Solution",
+    dates: "January – October 2024",
+    description: "",
+    employmentIndex: 1,
+  },
+  {
+    id: "buynoir",
+    title: "BuyNoir",
+    category: "RootNext Solution",
+    employer: "RootNext Solution",
+    dates: "January 2022 – December 2023",
+    description: "",
+    employmentIndex: 1,
+  },
+  {
+    id: "circlesquared",
+    title: "CircleSquared",
+    category: "RootNext Solution",
+    employer: "RootNext Solution",
+    dates: "May – December 2022",
+    description: "",
+    employmentIndex: 1,
   },
 ];
-
 export function filterProjects(category: Category) {
   return category === "All Projects"
     ? projects
     : projects.filter((project) => project.category === category);
 }
+
+export const education = [
+  {
+    title: "B.Sc. in Computer Science & Engineering",
+    institution: "University of Liberal Arts Bangladesh (ULAB), Dhaka",
+    year: "2021",
+    detail: "CGPA: 3.70 / 4.00",
+  },
+  {
+    title: "Higher Secondary Certificate (HSC) & Secondary School Certificate (SSC)",
+    institution: "Bir Shrestha Noor Mohammad Public College, Dhaka",
+    year: "2013",
+    detail: "Group: Science",
+  },
+];
+export const training = [
+  { title: "Web Automation with Playwright", provider: "TechnoNext" },
+  { title: "Android Automation with Appium", provider: "Brainstation" },
+  { title: "Web Automation with Spring Boot", provider: "Brainstation" },
+];
+export const achievements = [
+  "Primary Government Scholarship, Bangladesh (2005)",
+  "British Council Membership Certificate (2014)",
+];
+export const languages = ["Bengali – Native", "English – Professional"];
 
 export const workflow = [
   {
