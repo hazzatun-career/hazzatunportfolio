@@ -23,6 +23,10 @@ describe("Verified CV integrity", () => {
   it("prepares only the real CV path", () => {
     expect(profile.cvUrl).toBe("/cv.pdf");
   });
+  it("adds the provided secondary phone without replacing the primary number", () => {
+    expect(profile.secondaryPhone).toBe("01703426191");
+    expect(profile.phone).toBe("+880 1314-271941");
+  });
   it("uses the actual LinkedIn profile URL", () => {
     expect(profile.linkedin).toBe("https://www.linkedin.com/in/hazzatun-jahan-18912541b");
   });

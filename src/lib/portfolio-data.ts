@@ -8,6 +8,7 @@ export const profile = {
     "I am an SQA Engineer with 4+ years of professional experience in manual and automation testing for US-based software products across web, mobile, ERP, and aviation domains. I specialize in designing comprehensive test suites, building reusable automation frameworks, API validation, and improving software release quality. I work with Java, Playwright, Selenium WebDriver, Appium, Postman, and Jira in Agile/Scrum environments, with a strong focus on reliable software delivery and continuous improvement.",
   location: "Dhaka, Bangladesh",
   phone: "+880 1314-271941",
+  secondaryPhone: "01703426191",
   email: "hazzatun.jahan@gmail.com",
   linkedin: "https://www.linkedin.com/in/hazzatun-jahan-18912541b",
   github: "https://github.com/hazzatun-career",

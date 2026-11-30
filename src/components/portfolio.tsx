@@ -678,6 +678,12 @@ export function Portfolio() {
                   { icon: MapPin, label: "Location", value: profile.location, href: null },
                   { icon: Phone, label: "Phone", value: profile.phone, href: "tel:+8801314271941" },
                   {
+                    icon: Phone,
+                    label: "Secondary phone",
+                    value: profile.secondaryPhone,
+                    href: `tel:${profile.secondaryPhone}`,
+                  },
+                  {
                     icon: Mail,
                     label: "Email",
                     value: profile.email,
