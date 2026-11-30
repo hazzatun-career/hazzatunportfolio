@@ -9,8 +9,8 @@ export const profile = {
   location: "Dhaka, Bangladesh",
   phone: "+880 1314-271941",
   email: "hazzatun.jahan@gmail.com",
-  linkedin: "[Your LinkedIn profile]",
-  github: "[Your GitHub profile]",
+  linkedin: "https://www.linkedin.com/in/hazzatun-jahan-18912541b",
+  github: "https://github.com/hazzatun-career",
   cvUrl: "/cv.pdf",
 };
 

@@ -20,10 +20,14 @@ describe("Verified CV integrity", () => {
     expect(profile.phone).toBe("+880 1314-271941");
     expect(profile.email).toBe("hazzatun.jahan@gmail.com");
   });
-  it("prepares only the real CV path and leaves unprovided social URLs editable", () => {
+  it("prepares only the real CV path", () => {
     expect(profile.cvUrl).toBe("/cv.pdf");
-    expect(profile.linkedin).toBe("[Your LinkedIn profile]");
-    expect(profile.github).toBe("[Your GitHub profile]");
+  });
+  it("uses the actual LinkedIn profile URL", () => {
+    expect(profile.linkedin).toBe("https://www.linkedin.com/in/hazzatun-jahan-18912541b");
+  });
+  it("uses the separate actual GitHub profile URL", () => {
+    expect(profile.github).toBe("https://github.com/hazzatun-career");
   });
   it.each([
     [

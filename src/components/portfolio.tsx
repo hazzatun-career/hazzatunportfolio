@@ -268,6 +268,23 @@ export function Portfolio() {
               <a href="#contact" className="hero-contact">
                 Contact Me <ArrowRight className="size-3" />
               </a>
+              <div className="hero-buttons" aria-label="Social profiles">
+                {[
+                  { icon: Linkedin, label: "LinkedIn", url: profile.linkedin },
+                  { icon: Github, label: "GitHub", url: profile.github },
+                ].map(({ icon: Icon, label, url }) => (
+                  <Button key={label} variant="quiet" size="sm" className="hero-secondary" asChild>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${label} profile (opens in a new tab)`}
+                    >
+                      <Icon /> {label} <ArrowUpRight />
+                    </a>
+                  </Button>
+                ))}
+              </div>
             </div>
             <div className="hero-caption">
               <CheckCheck className="size-3 text-success" /> BUILT ON DETAIL. DRIVEN BY QUALITY.
@@ -666,8 +683,6 @@ export function Portfolio() {
                     value: profile.email,
                     href: `mailto:${profile.email}`,
                   },
-                  { icon: Linkedin, label: "LinkedIn", value: profile.linkedin, href: null },
-                  { icon: Github, label: "GitHub", value: profile.github, href: null },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <div className="contact-link" key={label}>
                     <Icon />
@@ -675,6 +690,27 @@ export function Portfolio() {
                       <p>{label}</p>
                       {href ? <a href={href}>{value}</a> : <span>{value}</span>}
                     </div>
+                  </div>
+                ))}
+                {[
+                  { icon: Linkedin, label: "LinkedIn", url: profile.linkedin },
+                  { icon: Github, label: "GitHub", url: profile.github },
+                ].map(({ icon: Icon, label, url }) => (
+                  <div className="contact-link" key={label}>
+                    <Button
+                      variant="link"
+                      className="h-auto gap-3 whitespace-normal p-0 text-sm"
+                      asChild
+                    >
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${label} profile (opens in a new tab)`}
+                      >
+                        <Icon /> {label} <ArrowUpRight />
+                      </a>
+                    </Button>
                   </div>
                 ))}
               </div>
