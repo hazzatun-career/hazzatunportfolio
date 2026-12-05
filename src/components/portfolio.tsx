@@ -55,6 +55,9 @@ import {
   type Project,
 } from "@/lib/portfolio-data";
 import qualityVisual from "@/assets/quality-visual.jpg";
+import { useServerFn } from "@tanstack/react-start";
+import { submitContact } from "@/lib/contact.functions";
+import { contactSchema } from "@/lib/contact-schema";
 
 const navigation = [
   ["Home", "home"],
@@ -116,7 +119,9 @@ export function Portfolio() {
   const [cvOpen, setCvOpen] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [showTop, setShowTop] = useState(false);
-  const [messageState, setMessageState] = useState(false);
+  const [messageState, setMessageState] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
+  const sendContact = useServerFn(submitContact);
   const step = workflow[activeStep];
   useEffect(() => {
     const stored = localStorage.getItem("qa-portfolio-theme");
@@ -723,9 +728,31 @@ export function Portfolio() {
             </div>
             <form
               className="contact-form"
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault();
-                setMessageState(true);
+                if (sendingMessage) return;
+                const form = event.currentTarget;
+                const fields = new FormData(form);
+                const parsed = contactSchema.safeParse(Object.fromEntries(fields));
+                if (!parsed.success) {
+                  setMessageState(parsed.error.issues[0]?.message ?? "Please check your message.");
+                  return;
+                }
+                setSendingMessage(true);
+                setMessageState("");
+                try {
+                  await sendContact({ data: parsed.data });
+                  form.reset();
+                  setMessageState("Your message has been saved. Thank you for getting in touch.");
+                } catch (error) {
+                  setMessageState(
+                    error instanceof Error
+                      ? error.message
+                      : "Your message could not be saved. Please try again.",
+                  );
+                } finally {
+                  setSendingMessage(false);
+                }
               }}
             >
               <div className="form-row">
@@ -736,6 +763,7 @@ export function Portfolio() {
                   <Input
                     id="contact-name"
                     name="name"
+                    maxLength={100}
                     placeholder="Your name"
                     required
                     autoComplete="name"
@@ -749,6 +777,7 @@ export function Portfolio() {
                     id="contact-email"
                     type="email"
                     name="email"
+                    maxLength={255}
                     placeholder="Your email address"
                     required
                     autoComplete="email"
@@ -762,43 +791,25 @@ export function Portfolio() {
                 <Textarea
                   id="contact-message"
                   name="message"
+                  maxLength={5000}
                   placeholder="Tell me a little about what you have in mind…"
                   required
                 />
               </div>
               <div className="flex items-center justify-between gap-4">
-                <Button type="submit" variant="portfolio" size="lg">
-                  Send message <Send />
+                <Button type="submit" variant="portfolio" size="lg" disabled={sendingMessage}>
+                  {sendingMessage ? "Saving message…" : "Send message"} <Send />
                 </Button>
                 <span className="text-[10px] text-muted-foreground">
                   Let’s make quality a habit.
                 </span>
               </div>
               <p className="form-note">
-                Message delivery is not connected yet. Please email me directly at
-                hazzatun.jahan@gmail.com.
+                Messages are saved securely. For direct email, contact hazzatun.jahan@gmail.com.
               </p>
               {messageState && (
                 <div role="status" className="form-status">
-                  Your message was not sent. Message delivery is not configured. Your text remains
-                  here so you can copy it or save a draft.
-                  <Button
-                    type="button"
-                    variant="link"
-                    size="sm"
-                    className="mt-1 px-0"
-                    onClick={(event) => {
-                      const form = event.currentTarget.closest("form");
-                      if (!form) return;
-                      const data = new FormData(form);
-                      downloadText(
-                        "contact-message-draft.txt",
-                        `Name: ${String(data.get("name") ?? "")}\nEmail: ${String(data.get("email") ?? "")}\n\n${String(data.get("message") ?? "")}\n\nDraft only — this message has not been sent.`,
-                      );
-                    }}
-                  >
-                    Download draft <Download />
-                  </Button>
+                  {messageState}
                 </div>
               )}
             </form>

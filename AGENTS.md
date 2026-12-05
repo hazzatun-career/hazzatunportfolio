@@ -35,6 +35,7 @@ use the editor.
 
 - Keep editable CV profile, professional projects, skills, employment, education, and sample documentation in a browser-safe data module so personal content can be replaced without changing presentation.
 - Use a single scrolling portfolio at `/` with accessible section anchors because the brief explicitly requests smooth section navigation; keep reusable presentation in portfolio components.
-- Contact delivery remains explicitly unconfigured; CV controls check for a real PDF at the configured URL before downloading so a pending upload never produces a fake CV or broken navigation.
+- Contact submissions use a validated public server function with server-only inserts into a locked contact_submissions table; email notifications are added only after sender verification to avoid claiming nonexistent delivery.
+- CV controls check for a real PDF at the configured URL before downloading so an unavailable file never produces a fake CV or broken navigation.
 - Filter professional projects by their verified employer, and label modal responsibilities as employer-level because the CV does not assign technologies or scope to individual projects.
 - Keep illustrative documentation separate from professional project records; local sample downloads must never imply production evidence or contact delivery.
