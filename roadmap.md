@@ -7,3 +7,6 @@
 - [x] Actual CV PDF: uploaded to CDN storage and linked from the hero Download CV control.
 - [x] Connect and verify saved contact messages.
 - [ ] Email contact messages to the portfolio owner — blocked until a sender domain is verified.
+- [x] Make the uploaded CV available as a base-aware local cv.pdf; verified exact PDF downloads on desktop and mobile.
+- [ ] Configure GitHub Pages base path and deployment workflow — awaiting the connected repository URL and a message-hosting choice; Pages cannot run the existing server function.
+- [ ] Verify GitHub Pages production output after deployment configuration is settled.
