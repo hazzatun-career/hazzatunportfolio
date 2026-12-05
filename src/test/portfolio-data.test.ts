@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import cvAsset from "@/assets/hazzatun-jahan-cv.pdf.asset.json";
 import {
   filterProjects,
   profile,
@@ -20,8 +21,11 @@ describe("Verified CV integrity", () => {
     expect(profile.phone).toBe("+880 1314-271941");
     expect(profile.email).toBe("hazzatun.jahan@gmail.com");
   });
-  it("prepares only the real CV path", () => {
-    expect(profile.cvUrl).toBe("/cv.pdf");
+  it("links the real CV PDF uploaded to CDN storage", () => {
+    expect(profile.cvUrl).toBe(
+      "/__l5e/assets-v1/08cbcd54-0623-403a-946d-08cf3e849f81/hazzatun-jahan-cv.pdf",
+    );
+    expect(cvAsset.content_type).toBe("application/pdf");
   });
   it("adds the provided secondary phone without replacing the primary number", () => {
     expect(profile.secondaryPhone).toBe("01703426191");

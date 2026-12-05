@@ -894,14 +894,14 @@ export function Portfolio() {
       <Dialog open={cvOpen} onOpenChange={setCvOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>CV coming soon</DialogTitle>
+            <DialogTitle>CV unavailable right now</DialogTitle>
             <DialogDescription>
-              A personal CV has not been added yet. This button will download the real CV once it is
-              provided.
+              Your CV PDF could not be reached at the moment. Please try the download again in a
+              moment.
             </DialogDescription>
           </DialogHeader>
           <div className="flex items-center gap-3 rounded-md border border-border p-4 text-sm text-muted-foreground">
-            <FileText className="size-5 text-primary" /> Real CV PDF awaiting upload
+            <FileText className="size-5 text-primary" /> CV PDF could not be reached
           </div>
           <Button variant="portfolio" asChild onClick={() => setCvOpen(false)}>
             <a href="#contact">

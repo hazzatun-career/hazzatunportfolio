@@ -1,3 +1,5 @@
+import cvAsset from "@/assets/hazzatun-jahan-cv.pdf.asset.json";
+
 export const profile = {
   name: "Hazzatun-E-Jahan",
   role: "SQA Engineer | Manual & Automation Testing",
@@ -12,7 +14,7 @@ export const profile = {
   email: "hazzatun.jahan@gmail.com",
   linkedin: "https://www.linkedin.com/in/hazzatun-jahan-18912541b",
   github: "https://github.com/hazzatun-career",
-  cvUrl: "/cv.pdf",
+  cvUrl: cvAsset.url,
 };
 
 export const skills = [
