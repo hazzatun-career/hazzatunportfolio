@@ -38,5 +38,5 @@ use the editor.
 - Contact submissions use a validated public server function with server-only inserts into a locked contact_submissions table; email notifications are added only after sender verification to avoid claiming nonexistent delivery.
 - CV controls check for a real PDF at the configured URL before downloading so an unavailable file never produces a fake CV or broken navigation.
 - Serve the verified CV from public/cv.pdf and derive its link from import.meta.env.BASE_URL so the download remains portable to subdirectory hosting.
-- Filter professional projects by their verified employer, and label modal responsibilities as employer-level because the CV does not assign technologies or scope to individual projects.
+- Keep employer categories for CV projects and a separate automation category for supplied automation work; optional project-specific details render independently of employer-level responsibilities so automation work never implies unverified employment.
 - Keep illustrative documentation separate from professional project records; local sample downloads must never imply production evidence or contact delivery.

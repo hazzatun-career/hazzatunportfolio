@@ -134,18 +134,55 @@ export const experience = [
   },
 ];
 
-export const categories = ["All Projects", "TechnoNext", "RootNext Solution"] as const;
+export const categories = [
+  "All Projects",
+  "TechnoNext",
+  "RootNext Solution",
+  "Automation Testing",
+] as const;
 export type Category = (typeof categories)[number];
 export type Project = {
   id: string;
   title: string;
   category: Exclude<Category, "All Projects">;
-  employer: string;
-  dates: string;
+  employer?: string;
+  dates?: string;
   description: string;
-  employmentIndex: number;
+  employmentIndex?: number;
+  projectType?: string;
+  technologies?: string[];
+  features?: string[];
+  responsibilities?: string[];
+  objective?: string;
 };
 export const projects: Project[] = [
+  {
+    id: "demo-checker-automation",
+    title: "DemoCheckerAutomation",
+    category: "Automation Testing",
+    projectType: "Web Application Automation",
+    technologies: ["Java", "Playwright", "TestNG", "Maven"],
+    description:
+      "DemoCheckerAutomation is a web application test automation project developed using Java and Playwright. It focuses on automating web application test scenarios, validating application functionality, and improving testing efficiency through structured and maintainable automation scripts.",
+    features: [
+      "Automated browser interactions and user workflows.",
+      "Java-based Playwright automation scripts.",
+      "Test execution management using TestNG.",
+      "Maven dependency and build management.",
+      "Reusable automation methods.",
+      "Automated assertions and functional validation.",
+      "Structured test execution and failure analysis.",
+    ],
+    responsibilities: [
+      "Designed and maintained automation scripts.",
+      "Identified automation test scenarios.",
+      "Implemented browser-based functional testing.",
+      "Executed automated test suites and analyzed failures.",
+      "Maintained reusable and organized automation code.",
+    ],
+    objective:
+      "Build a maintainable web automation solution that improves test coverage, reduces repetitive manual testing, and supports reliable application quality validation.",
+  },
   {
     id: "carry-bee",
     title: "Carry Bee",

@@ -77,8 +77,8 @@ describe("Verified CV integrity", () => {
       description: "",
     });
   });
-  it("filters all seven projects by their actual employer", () => {
-    expect(filterProjects("All Projects")).toHaveLength(7);
+  it("keeps all seven employer projects alongside the new automation project", () => {
+    expect(filterProjects("All Projects")).toHaveLength(8);
     expect(filterProjects("TechnoNext").map((p) => p.title)).toEqual([
       "Carry Bee",
       "Air Safety",
@@ -90,6 +90,48 @@ describe("Verified CV integrity", () => {
       "BuyNoir",
       "CircleSquared",
     ]);
+  });
+  it("shows DemoCheckerAutomation only in the requested automation category and all projects", () => {
+    expect(filterProjects("Automation Testing").map((project) => project.title)).toEqual([
+      "DemoCheckerAutomation",
+    ]);
+    expect(
+      filterProjects("All Projects").some((project) => project.title === "DemoCheckerAutomation"),
+    ).toBe(true);
+  });
+  it("preserves the provided automation type, technologies, overview, and objective", () => {
+    expect(projects.find((project) => project.title === "DemoCheckerAutomation")).toMatchObject({
+      category: "Automation Testing",
+      projectType: "Web Application Automation",
+      technologies: ["Java", "Playwright", "TestNG", "Maven"],
+      description:
+        "DemoCheckerAutomation is a web application test automation project developed using Java and Playwright. It focuses on automating web application test scenarios, validating application functionality, and improving testing efficiency through structured and maintainable automation scripts.",
+      objective:
+        "Build a maintainable web automation solution that improves test coverage, reduces repetitive manual testing, and supports reliable application quality validation.",
+    });
+  });
+  it("includes the supplied automation features and responsibilities without inventing employment or links", () => {
+    const project = projects.find((item) => item.title === "DemoCheckerAutomation");
+    expect(project?.features).toEqual([
+      "Automated browser interactions and user workflows.",
+      "Java-based Playwright automation scripts.",
+      "Test execution management using TestNG.",
+      "Maven dependency and build management.",
+      "Reusable automation methods.",
+      "Automated assertions and functional validation.",
+      "Structured test execution and failure analysis.",
+    ]);
+    expect(project?.responsibilities).toEqual([
+      "Designed and maintained automation scripts.",
+      "Identified automation test scenarios.",
+      "Implemented browser-based functional testing.",
+      "Executed automated test suites and analyzed failures.",
+      "Maintained reusable and organized automation code.",
+    ]);
+    expect(project).not.toHaveProperty("employer");
+    expect(project).not.toHaveProperty("employmentIndex");
+    expect(project).not.toHaveProperty("githubUrl");
+    expect(project).not.toHaveProperty("liveDemoUrl");
   });
   it("represents the verified automation toolkit", () => {
     expect(skills.find((group) => group.title === "Automation Testing")?.items).toEqual([

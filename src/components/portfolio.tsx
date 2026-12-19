@@ -444,7 +444,7 @@ export function Portfolio() {
               number="04"
               label="Selected work"
               title="Putting quality into practice."
-              description="Selected projects from my professional experience at TechnoNext and RootNext Solution."
+              description="Selected professional projects at TechnoNext and RootNext Solution, alongside web application automation work."
             />
             <div className="project-filters" role="group" aria-label="Filter projects by category">
               {categories.map((item) => (
@@ -467,11 +467,26 @@ export function Portfolio() {
                   <div className="project-body">
                     <span className="project-category">{project.category}</span>
                     <h3>{project.title}</h3>
-                    <p>{project.dates}</p>
-                    <p>{project.employer}</p>
+                    {project.dates && <p>{project.dates}</p>}
+                    {project.employer && <p>{project.employer}</p>}
+                    {project.projectType && <p>{project.projectType}</p>}
+                    {project.technologies && (
+                      <div className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
+                        {project.technologies.map((technology) => (
+                          <span
+                            key={technology}
+                            className="rounded border border-border bg-secondary px-2 py-1 text-xs text-muted-foreground"
+                          >
+                            {technology}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <p className="mt-3">{project.description || "Details coming soon"}</p>
                     <div className="project-footer">
-                      <span className="text-xs text-muted-foreground">Professional project</span>
+                      <span className="text-xs text-muted-foreground">
+                        {project.projectType ? "Automation project" : "Professional project"}
+                      </span>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -850,28 +865,69 @@ export function Portfolio() {
             <>
               <DialogHeader>
                 <div className="project-category mb-2">
-                  {selectedProject.category} · Professional project
+                  {selectedProject.category} ·{" "}
+                  {selectedProject.projectType || "Professional project"}
                 </div>
                 <DialogTitle>{selectedProject.title}</DialogTitle>
                 <DialogDescription>
-                  {selectedProject.description || "Details coming soon"}
+                  {selectedProject.projectType ||
+                    selectedProject.description ||
+                    "Details coming soon"}
                 </DialogDescription>
               </DialogHeader>
-              <CaseSection title="Project period">
-                <p>{selectedProject.dates}</p>
-                <p>{selectedProject.employer}</p>
-              </CaseSection>
-              <CaseSection title="Responsibilities at this employer">
-                <p>
-                  CV-supported responsibilities for this employment period; project-specific scope
-                  and technology details are not yet provided.
-                </p>
-                <ul>
-                  {experience[selectedProject.employmentIndex]?.responsibilities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </CaseSection>
+              {selectedProject.projectType && (
+                <>
+                  <CaseSection title="Overview">
+                    <p>{selectedProject.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
+                      {selectedProject.technologies?.map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded border border-border bg-secondary px-2 py-1 text-xs text-muted-foreground"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+                  </CaseSection>
+                  <CaseSection title="Key Features">
+                    <ul>
+                      {selectedProject.features?.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </CaseSection>
+                  <CaseSection title="My Responsibilities">
+                    <ul>
+                      {selectedProject.responsibilities?.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </CaseSection>
+                  <CaseSection title="Project Objective">
+                    <p>{selectedProject.objective}</p>
+                  </CaseSection>
+                </>
+              )}
+              {selectedProject.employmentIndex !== undefined && (
+                <>
+                  <CaseSection title="Project period">
+                    <p>{selectedProject.dates}</p>
+                    <p>{selectedProject.employer}</p>
+                  </CaseSection>
+                  <CaseSection title="Responsibilities at this employer">
+                    <p>
+                      CV-supported responsibilities for this employment period; project-specific
+                      scope and technology details are not yet provided.
+                    </p>
+                    <ul>
+                      {experience[selectedProject.employmentIndex]?.responsibilities.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </CaseSection>
+                </>
+              )}
             </>
           )}
         </DialogContent>
