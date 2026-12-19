@@ -444,7 +444,7 @@ export function Portfolio() {
               number="04"
               label="Selected work"
               title="Putting quality into practice."
-              description="Selected professional projects at TechnoNext and RootNext Solution, alongside web application automation work."
+              description="Selected professional projects at TechnoNext and RootNext Solution, alongside manual and automation testing work."
             />
             <div className="project-filters" role="group" aria-label="Filter projects by category">
               {categories.map((item) => (
@@ -485,7 +485,11 @@ export function Portfolio() {
                     <p className="mt-3">{project.description || "Details coming soon"}</p>
                     <div className="project-footer">
                       <span className="text-xs text-muted-foreground">
-                        {project.projectType ? "Automation project" : "Professional project"}
+                        {project.category === "Manual Testing"
+                          ? "Manual testing project"
+                          : project.category === "Automation Testing"
+                            ? "Automation project"
+                            : "Professional project"}
                       </span>
                       <Button
                         variant="ghost"
@@ -878,35 +882,43 @@ export function Portfolio() {
               {selectedProject.projectType && (
                 <>
                   <CaseSection title="Overview">
-                    <p>{selectedProject.description}</p>
-                    <div className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
-                      {selectedProject.technologies?.map((technology) => (
-                        <span
-                          key={technology}
-                          className="rounded border border-border bg-secondary px-2 py-1 text-xs text-muted-foreground"
-                        >
-                          {technology}
-                        </span>
-                      ))}
-                    </div>
+                    <p>{selectedProject.description || "Details coming soon"}</p>
+                    {selectedProject.technologies && (
+                      <div className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
+                        {selectedProject.technologies?.map((technology) => (
+                          <span
+                            key={technology}
+                            className="rounded border border-border bg-secondary px-2 py-1 text-xs text-muted-foreground"
+                          >
+                            {technology}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </CaseSection>
-                  <CaseSection title="Key Features">
-                    <ul>
-                      {selectedProject.features?.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </CaseSection>
-                  <CaseSection title="My Responsibilities">
-                    <ul>
-                      {selectedProject.responsibilities?.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </CaseSection>
-                  <CaseSection title="Project Objective">
-                    <p>{selectedProject.objective}</p>
-                  </CaseSection>
+                  {selectedProject.features && (
+                    <CaseSection title="Key Features">
+                      <ul>
+                        {selectedProject.features?.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </CaseSection>
+                  )}
+                  {selectedProject.responsibilities && (
+                    <CaseSection title="My Responsibilities">
+                      <ul>
+                        {selectedProject.responsibilities?.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </CaseSection>
+                  )}
+                  {selectedProject.objective && (
+                    <CaseSection title="Project Objective">
+                      <p>{selectedProject.objective}</p>
+                    </CaseSection>
+                  )}
                 </>
               )}
               {selectedProject.employmentIndex !== undefined && (

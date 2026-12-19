@@ -139,6 +139,7 @@ export const categories = [
   "TechnoNext",
   "RootNext Solution",
   "Automation Testing",
+  "Manual Testing",
 ] as const;
 export type Category = (typeof categories)[number];
 export type Project = {
@@ -156,6 +157,34 @@ export type Project = {
   objective?: string;
 };
 export const projects: Project[] = [
+  {
+    id: "hostio",
+    title: "Hostio",
+    category: "Manual Testing",
+    projectType: "Web Application",
+    description: "",
+  },
+  {
+    id: "hrm",
+    title: "HRM",
+    category: "Manual Testing",
+    projectType: "Human Resource Management",
+    description: "",
+  },
+  {
+    id: "vismaa",
+    title: "Vismaa",
+    category: "Manual Testing",
+    projectType: "Web Application",
+    description: "",
+  },
+  {
+    id: "smart-hotelier",
+    title: "Smart Hotelier",
+    category: "Manual Testing",
+    projectType: "Hotel Management Web Application",
+    description: "",
+  },
   {
     id: "demo-checker-automation",
     title: "DemoCheckerAutomation",

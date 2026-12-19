@@ -77,8 +77,8 @@ describe("Verified CV integrity", () => {
       description: "",
     });
   });
-  it("keeps all seven employer projects alongside the new automation project", () => {
-    expect(filterProjects("All Projects")).toHaveLength(8);
+  it("keeps all seven employer projects alongside manual and automation projects", () => {
+    expect(filterProjects("All Projects")).toHaveLength(12);
     expect(filterProjects("TechnoNext").map((p) => p.title)).toEqual([
       "Carry Bee",
       "Air Safety",
@@ -90,6 +90,34 @@ describe("Verified CV integrity", () => {
       "BuyNoir",
       "CircleSquared",
     ]);
+  });
+  it("filters the four manual testing projects with their supplied names and types", () => {
+    expect(
+      filterProjects("Manual Testing").map(({ title, projectType }) => [title, projectType]),
+    ).toEqual([
+      ["Hostio", "Web Application"],
+      ["HRM", "Human Resource Management"],
+      ["Vismaa", "Web Application"],
+      ["Smart Hotelier", "Hotel Management Web Application"],
+    ]);
+  });
+  it("does not invent manual project details or associate them with an employer", () => {
+    for (const project of filterProjects("Manual Testing")) {
+      expect(project.description).toBe("");
+      for (const field of [
+        "technologies",
+        "features",
+        "responsibilities",
+        "objective",
+        "employer",
+        "employmentIndex",
+        "dates",
+        "githubUrl",
+        "liveDemoUrl",
+      ]) {
+        expect(project).not.toHaveProperty(field);
+      }
+    }
   });
   it("shows DemoCheckerAutomation only in the requested automation category and all projects", () => {
     expect(filterProjects("Automation Testing").map((project) => project.title)).toEqual([
