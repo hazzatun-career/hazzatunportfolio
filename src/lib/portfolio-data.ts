@@ -81,21 +81,27 @@ export const skills = [
 
 export const experience = [
   {
+    title: "SQA Engineer",
+    company: "OnestTech (US-based company)",
+    dates: "October 2026 – Present",
+    location: "Banani, Dhaka",
+    responsibilities: [
+      "Design and maintain automated test suites and reusable frameworks in Java with Playwright, Selenium, and Appium, covering functional, regression, smoke, and end-to-end flows across web and mobile.",
+      "Validate APIs in Postman, track defects through their full lifecycle in Jira, and work with engineering and product teams in Agile/Scrum sprints to ship release-ready features.",
+    ],
+    projects: ["DemoCheckerAutomation", "Hostio", "HRM", "Vismaa", "Smart Hotelier"],
+  },
+  {
     title: "Junior SQA Engineer",
     company: "TechnoNext (US-Bangla concern)",
-    dates: "November 2024 – Present",
+    dates: "November 2024 – September 2026",
     location: "Sayeed Nagar, Notun Bazar, Dhaka",
     responsibilities: [
-      "Lead automation testing for production software products.",
-      "Build and maintain reusable test frameworks using Java, Playwright, Selenium, and Appium.",
-      "Design and execute automated test suites covering functional, regression, smoke, and end-to-end flows across web and mobile platforms.",
-      "Perform API testing using Postman to validate backend behavior, data integrity, and integration points before release.",
-      "Track defects throughout their lifecycle in Jira.",
-      "Collaborate with developers, product teams, and designers in Agile/Scrum sprints.",
-      "Validate software features against acceptance criteria.",
+      "Led automation testing for production software products, building and maintaining reusable test frameworks in Java with Playwright, Selenium, and Appium; designed and ran functional, regression, smoke, and end-to-end suites across web and mobile.",
+      "Validated backend behavior and integrations through Postman API testing, tracked defects in Jira from report to verified fix, and collaborated with engineering, product, and design in Agile/Scrum sprints.",
     ],
     projects: [
-      "Carry Bee (August 2025 – Present)",
+      "Carry Bee (August 2025 – September 2026)",
       "Air Safety (June – July 2025)",
       "ERP-Payroll & Airlines Resource Management (November 2024 – May 2025)",
     ],
@@ -136,6 +142,7 @@ export const experience = [
 
 export const categories = [
   "All Projects",
+  "OnestTech",
   "TechnoNext",
   "RootNext Solution",
   "Automation Testing",
@@ -161,6 +168,7 @@ export const projects: Project[] = [
     id: "hostio",
     title: "Hostio",
     category: "Manual Testing",
+    employer: "OnestTech",
     projectType: "Web Application",
     description: "",
   },
@@ -168,6 +176,7 @@ export const projects: Project[] = [
     id: "hrm",
     title: "HRM",
     category: "Manual Testing",
+    employer: "OnestTech",
     projectType: "Human Resource Management",
     description: "",
   },
@@ -175,6 +184,7 @@ export const projects: Project[] = [
     id: "vismaa",
     title: "Vismaa",
     category: "Manual Testing",
+    employer: "OnestTech",
     projectType: "Web Application",
     description: "",
   },
@@ -182,6 +192,7 @@ export const projects: Project[] = [
     id: "smart-hotelier",
     title: "Smart Hotelier",
     category: "Manual Testing",
+    employer: "OnestTech",
     projectType: "Hotel Management Web Application",
     description: "",
   },
@@ -189,6 +200,7 @@ export const projects: Project[] = [
     id: "demo-checker-automation",
     title: "DemoCheckerAutomation",
     category: "Automation Testing",
+    employer: "OnestTech",
     projectType: "Web Application Automation",
     technologies: ["Java", "Playwright", "TestNG", "Maven"],
     description:
@@ -217,9 +229,9 @@ export const projects: Project[] = [
     title: "Carry Bee",
     category: "TechnoNext",
     employer: "TechnoNext (US-Bangla concern)",
-    dates: "August 2025 – Present",
+    dates: "August 2025 – September 2026",
     description: "",
-    employmentIndex: 0,
+    employmentIndex: 1,
   },
   {
     id: "air-safety",
@@ -228,7 +240,7 @@ export const projects: Project[] = [
     employer: "TechnoNext (US-Bangla concern)",
     dates: "June – July 2025",
     description: "",
-    employmentIndex: 0,
+    employmentIndex: 1,
   },
   {
     id: "erp-payroll",
@@ -237,7 +249,7 @@ export const projects: Project[] = [
     employer: "TechnoNext (US-Bangla concern)",
     dates: "November 2024 – May 2025",
     description: "",
-    employmentIndex: 0,
+    employmentIndex: 1,
   },
   {
     id: "airlines-resource",
@@ -246,7 +258,7 @@ export const projects: Project[] = [
     employer: "TechnoNext (US-Bangla concern)",
     dates: "November 2024 – May 2025",
     description: "",
-    employmentIndex: 0,
+    employmentIndex: 1,
   },
   {
     id: "thisheart",
@@ -255,7 +267,7 @@ export const projects: Project[] = [
     employer: "RootNext Solution",
     dates: "January – October 2024",
     description: "",
-    employmentIndex: 1,
+    employmentIndex: 2,
   },
   {
     id: "buynoir",
@@ -264,7 +276,7 @@ export const projects: Project[] = [
     employer: "RootNext Solution",
     dates: "January 2022 – December 2023",
     description: "",
-    employmentIndex: 1,
+    employmentIndex: 2,
   },
   {
     id: "circlesquared",
@@ -273,13 +285,13 @@ export const projects: Project[] = [
     employer: "RootNext Solution",
     dates: "May – December 2022",
     description: "",
-    employmentIndex: 1,
+    employmentIndex: 2,
   },
 ];
 export function filterProjects(category: Category) {
   return category === "All Projects"
     ? projects
-    : projects.filter((project) => project.category === category);
+    : projects.filter((project) => project.category === category || project.employer === category);
 }
 
 export const education = [

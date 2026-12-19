@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import {
   filterProjects,
   profile,
@@ -25,7 +26,9 @@ describe("Verified CV integrity", () => {
     expect(profile.cvUrl).toBe(`${import.meta.env.BASE_URL}cv.pdf`);
     const pdf = readFileSync("public/cv.pdf");
     expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
-    expect(pdf.length).toBe(80882);
+    expect(createHash("sha256").update(pdf).digest("hex")).toBe(
+      "5eeb210dd33b9814b590991b748c0c01e48e7ee9a78edeaa165c85539be1fd96",
+    );
   });
   it("adds the provided secondary phone without replacing the primary number", () => {
     expect(profile.secondaryPhone).toBe("01703426191");
@@ -38,22 +41,23 @@ describe("Verified CV integrity", () => {
     expect(profile.github).toBe("https://github.com/hazzatun-career");
   });
   it.each([
+    [0, "SQA Engineer", "OnestTech (US-based company)", "October 2026 – Present", "Banani, Dhaka"],
     [
-      0,
+      1,
       "Junior SQA Engineer",
       "TechnoNext (US-Bangla concern)",
-      "November 2024 – Present",
+      "November 2024 – September 2026",
       "Sayeed Nagar, Notun Bazar, Dhaka",
     ],
     [
-      1,
+      2,
       "Junior SQA Engineer",
       "RootNext Solution",
       "January 2022 – October 2024",
       "Mirpur-12 DOHS, Dhaka",
     ],
     [
-      2,
+      3,
       "SQA Engineer (Part-Time)",
       "BJIT Group",
       "February 2014 – November 2015",
@@ -63,7 +67,7 @@ describe("Verified CV integrity", () => {
     expect(experience[Number(index)]).toMatchObject({ title, company, dates, location });
   });
   it.each([
-    ["Carry Bee", "August 2025 – Present", "TechnoNext (US-Bangla concern)"],
+    ["Carry Bee", "August 2025 – September 2026", "TechnoNext (US-Bangla concern)"],
     ["Air Safety", "June – July 2025", "TechnoNext (US-Bangla concern)"],
     ["ERP-Payroll", "November 2024 – May 2025", "TechnoNext (US-Bangla concern)"],
     ["Airlines Resource Management", "November 2024 – May 2025", "TechnoNext (US-Bangla concern)"],
@@ -101,15 +105,15 @@ describe("Verified CV integrity", () => {
       ["Smart Hotelier", "Hotel Management Web Application"],
     ]);
   });
-  it("does not invent manual project details or associate them with an employer", () => {
+  it("does not invent manual project details beyond the provided OnestTech association", () => {
     for (const project of filterProjects("Manual Testing")) {
       expect(project.description).toBe("");
+      expect(project.employer).toBe("OnestTech");
       for (const field of [
         "technologies",
         "features",
         "responsibilities",
         "objective",
-        "employer",
         "employmentIndex",
         "dates",
         "githubUrl",
@@ -156,10 +160,33 @@ describe("Verified CV integrity", () => {
       "Executed automated test suites and analyzed failures.",
       "Maintained reusable and organized automation code.",
     ]);
-    expect(project).not.toHaveProperty("employer");
+    expect(project?.employer).toBe("OnestTech");
     expect(project).not.toHaveProperty("employmentIndex");
     expect(project).not.toHaveProperty("githubUrl");
     expect(project).not.toHaveProperty("liveDemoUrl");
+  });
+  it("groups all five added projects under OnestTech while keeping testing categories", () => {
+    expect(filterProjects("OnestTech").map((project) => project.title)).toEqual([
+      "Hostio",
+      "HRM",
+      "Vismaa",
+      "Smart Hotelier",
+      "DemoCheckerAutomation",
+    ]);
+    expect(experience[0]?.projects).toEqual([
+      "DemoCheckerAutomation",
+      "Hostio",
+      "HRM",
+      "Vismaa",
+      "Smart Hotelier",
+    ]);
+    expect(filterProjects("Automation Testing")).toHaveLength(1);
+    expect(filterProjects("Manual Testing")).toHaveLength(4);
+  });
+  it("keeps employer-level responsibilities attached to the correct employment after adding OnestTech", () => {
+    for (const project of projects.filter((item) => item.employmentIndex !== undefined)) {
+      expect(experience[project.employmentIndex!]?.company).toBe(project.employer);
+    }
   });
   it("represents the verified automation toolkit", () => {
     expect(skills.find((group) => group.title === "Automation Testing")?.items).toEqual([

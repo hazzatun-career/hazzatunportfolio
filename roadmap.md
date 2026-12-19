@@ -1,5 +1,8 @@
 # Portfolio roadmap
 
+- [x] Group the five added projects under OnestTech and reflect updated CV employment dates.
+- [x] Replace the downloadable CV with the uploaded updated PDF; verified exact desktop/mobile downloads.
+
 - [x] Add Hostio, HRM, Vismaa, and Smart Hotelier under Manual Testing; verified categories and desktop/mobile details.
 
 - [x] Add DemoCheckerAutomation to Automation Testing with supplied badges and details; verified desktop/mobile without redesigning.

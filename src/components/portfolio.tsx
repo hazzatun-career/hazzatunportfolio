@@ -444,7 +444,7 @@ export function Portfolio() {
               number="04"
               label="Selected work"
               title="Putting quality into practice."
-              description="Selected professional projects at TechnoNext and RootNext Solution, alongside manual and automation testing work."
+              description="Manual and automation testing projects at OnestTech, a US-based company, alongside professional work at TechnoNext and RootNext Solution."
             />
             <div className="project-filters" role="group" aria-label="Filter projects by category">
               {categories.map((item) => (
@@ -881,6 +881,15 @@ export function Portfolio() {
               </DialogHeader>
               {selectedProject.projectType && (
                 <>
+                  {selectedProject.employer && (
+                    <CaseSection title="Company">
+                      <p>
+                        {selectedProject.employer === "OnestTech"
+                          ? "OnestTech (US-based company)"
+                          : selectedProject.employer}
+                      </p>
+                    </CaseSection>
+                  )}
                   <CaseSection title="Overview">
                     <p>{selectedProject.description || "Details coming soon"}</p>
                     {selectedProject.technologies && (
